@@ -1,0 +1,57 @@
+Q3 | 2026-12-12T21:55:50+07:00
+Evidence: D:\VSCode\Python\RabbitMQDemo\evidence\runs\q3-20261212-215550-674698
+RabbitMQ 4.4.1 | virtual host course-demo
+[2026-12-12T21:55:51+07:00] [RESET] [DONE] vhost=course-demo cleared demo topology and SQLite state
+Expected: five ready while Tuition is offline; then five ACKs, zero ready, total 7,000,000 VND.
+[2026-12-12T21:55:51+07:00] [TOPOLOGY] [BOUND] exchange=course.registration queue=email.queue
+[2026-12-12T21:55:51+07:00] [TOPOLOGY] [BOUND] exchange=course.registration queue=tuition.queue
+[2026-12-12T21:55:51+07:00] [TOPOLOGY] [BOUND] exchange=course.registration queue=timetable.queue
+Starting email [email]
+Starting tuition [tuition]
+Starting timetable [timetable]
+Broker email.queue: consumers=1 ready=0 unacked=0
+Broker tuition.queue: consumers=1 ready=0 unacked=0
+Broker timetable.queue: consumers=1 ready=0 unacked=0
+--- email ---
+[2026-12-12T21:55:52+07:00] [EMAIL] [READY] queue=email.queue exchange=course.registration prefetch=1
+--- tuition ---
+[2026-12-12T21:55:52+07:00] [TUITION] [READY] queue=tuition.queue exchange=course.registration prefetch=1
+--- timetable ---
+[2026-12-12T21:55:52+07:00] [TIMETABLE] [READY] queue=timetable.queue exchange=course.registration prefetch=1
+Stopped tuition
+Broker tuition.queue: consumers=0 ready=0 unacked=0
+[2026-12-12T21:55:59+07:00] [REGISTRATION] [PUBLISHED] event_id=b9e807fc-c865-4561-a9d0-a2ab7b598811 student=SV001 course=COURSE01 credits=3 exchange=course.registration confirm=ACK
+[2026-12-12T21:55:59+07:00] [REGISTRATION] [PUBLISHED] event_id=503dc6b1-dc96-4db7-b9c5-20d5a3625d07 student=SV001 course=COURSE02 credits=2 exchange=course.registration confirm=ACK
+[2026-12-12T21:55:59+07:00] [REGISTRATION] [PUBLISHED] event_id=399d5d60-7636-46b7-98b7-58bcf8fdf7bc student=SV001 course=COURSE03 credits=3 exchange=course.registration confirm=ACK
+[2026-12-12T21:55:59+07:00] [REGISTRATION] [PUBLISHED] event_id=fc437499-7224-43f1-8094-41b4da92b083 student=SV001 course=COURSE04 credits=4 exchange=course.registration confirm=ACK
+[2026-12-12T21:55:59+07:00] [REGISTRATION] [PUBLISHED] event_id=3f6ede81-4a01-4b2a-aee7-bf568404a3d2 student=SV001 course=COURSE05 credits=2 exchange=course.registration confirm=ACK
+Broker tuition.queue: consumers=0 ready=5 unacked=0
+Actual while offline: 5 ready, 0 consumers.
+--- email ---
+[2026-12-12T21:55:59+07:00] [EMAIL] [PROCESSED] event_id=b9e807fc-c865-4561-a9d0-a2ab7b598811 student=SV001 course=COURSE01 Confirmation email sent to SV001 for COURSE01 (simulated) ACK=sent
+[2026-12-12T21:55:59+07:00] [EMAIL] [PROCESSED] event_id=503dc6b1-dc96-4db7-b9c5-20d5a3625d07 student=SV001 course=COURSE02 Confirmation email sent to SV001 for COURSE02 (simulated) ACK=sent
+[2026-12-12T21:55:59+07:00] [EMAIL] [PROCESSED] event_id=399d5d60-7636-46b7-98b7-58bcf8fdf7bc student=SV001 course=COURSE03 Confirmation email sent to SV001 for COURSE03 (simulated) ACK=sent
+[2026-12-12T21:55:59+07:00] [EMAIL] [PROCESSED] event_id=fc437499-7224-43f1-8094-41b4da92b083 student=SV001 course=COURSE04 Confirmation email sent to SV001 for COURSE04 (simulated) ACK=sent
+[2026-12-12T21:55:59+07:00] [EMAIL] [PROCESSED] event_id=3f6ede81-4a01-4b2a-aee7-bf568404a3d2 student=SV001 course=COURSE05 Confirmation email sent to SV001 for COURSE05 (simulated) ACK=sent
+--- timetable ---
+[2026-12-12T21:55:59+07:00] [TIMETABLE] [PROCESSED] event_id=b9e807fc-c865-4561-a9d0-a2ab7b598811 student=SV001 course=COURSE01 Courses=[COURSE01] ACK=sent
+[2026-12-12T21:55:59+07:00] [TIMETABLE] [PROCESSED] event_id=503dc6b1-dc96-4db7-b9c5-20d5a3625d07 student=SV001 course=COURSE02 Courses=[COURSE01, COURSE02] ACK=sent
+[2026-12-12T21:55:59+07:00] [TIMETABLE] [PROCESSED] event_id=399d5d60-7636-46b7-98b7-58bcf8fdf7bc student=SV001 course=COURSE03 Courses=[COURSE01, COURSE02, COURSE03] ACK=sent
+[2026-12-12T21:55:59+07:00] [TIMETABLE] [PROCESSED] event_id=fc437499-7224-43f1-8094-41b4da92b083 student=SV001 course=COURSE04 Courses=[COURSE01, COURSE02, COURSE03, COURSE04] ACK=sent
+[2026-12-12T21:55:59+07:00] [TIMETABLE] [PROCESSED] event_id=3f6ede81-4a01-4b2a-aee7-bf568404a3d2 student=SV001 course=COURSE05 Courses=[COURSE01, COURSE02, COURSE03, COURSE04, COURSE05] ACK=sent
+SCREENSHOT | Capture Ready=5 and Consumers=0 at http://127.0.0.1:15672/#/queues/course-demo/tuition.queue before restarting Tuition.
+Starting tuition [tuition-restarted]
+Broker tuition.queue: consumers=1 ready=0 unacked=0
+Actual after restart: five ACKs, zero ready and total 7,000,000 VND.
+--- tuition-restarted ---
+[2026-12-12T21:56:04+07:00] [TUITION] [READY] queue=tuition.queue exchange=course.registration prefetch=1
+[2026-12-12T21:56:04+07:00] [TUITION] [PROCESSED] event_id=b9e807fc-c865-4561-a9d0-a2ab7b598811 student=SV001 course=COURSE01 credits=3 Added=1,500,000 VND Total=1,500,000 VND ACK=sent
+[2026-12-12T21:56:04+07:00] [TUITION] [PROCESSED] event_id=503dc6b1-dc96-4db7-b9c5-20d5a3625d07 student=SV001 course=COURSE02 credits=2 Added=1,000,000 VND Total=2,500,000 VND ACK=sent
+[2026-12-12T21:56:04+07:00] [TUITION] [PROCESSED] event_id=399d5d60-7636-46b7-98b7-58bcf8fdf7bc student=SV001 course=COURSE03 credits=3 Added=1,500,000 VND Total=4,000,000 VND ACK=sent
+[2026-12-12T21:56:04+07:00] [TUITION] [PROCESSED] event_id=fc437499-7224-43f1-8094-41b4da92b083 student=SV001 course=COURSE04 credits=4 Added=2,000,000 VND Total=6,000,000 VND ACK=sent
+[2026-12-12T21:56:04+07:00] [TUITION] [PROCESSED] event_id=3f6ede81-4a01-4b2a-aee7-bf568404a3d2 student=SV001 course=COURSE05 credits=2 Added=1,000,000 VND Total=7,000,000 VND ACK=sent
+SCREENSHOT | Capture the restarted Tuition log and the empty queue at http://127.0.0.1:15672/#/queues/course-demo/tuition.queue.
+Stopped email
+Stopped timetable
+Stopped tuition-restarted
+Q3 PASS

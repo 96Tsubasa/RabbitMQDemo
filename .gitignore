@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+/state/
+/evidence/runs/
+
+AGENTS.md
+GOALS.md

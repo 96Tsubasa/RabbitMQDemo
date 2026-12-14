@@ -1,0 +1,22 @@
+$ python reset_demo.py --yes
+[2026-12-12T21:57:21+07:00] [RESET] [DONE] vhost=course-demo cleared demo topology and SQLite state
+$ python registration.py SV001 INT3105 3
+[2026-12-12T21:57:21+07:00] [REGISTRATION] [UNROUTABLE] event_id=42408843-5e85-4337-a8f9-ad04fa3cfc88 student=SV001 course=INT3105 exchange=course.registration credits=3
+[2026-12-12T21:57:21+07:00] [REGISTRATION] [FAILED] UnroutableError: 1 unroutable message(s) returned
+$ python setup_topology.py
+[2026-12-12T21:57:21+07:00] [TOPOLOGY] [BOUND] exchange=course.registration queue=email.queue
+[2026-12-12T21:57:21+07:00] [TOPOLOGY] [BOUND] exchange=course.registration queue=tuition.queue
+[2026-12-12T21:57:21+07:00] [TOPOLOGY] [BOUND] exchange=course.registration queue=timetable.queue
+$ python registration.py --resend 42408843-5e85-4337-a8f9-ad04fa3cfc88
+[2026-12-12T21:57:22+07:00] [REGISTRATION] [PUBLISHED] event_id=42408843-5e85-4337-a8f9-ad04fa3cfc88 student=SV001 course=INT3105 credits=3 exchange=course.registration confirm=ACK
+$ python registration.py --resend 42408843-5e85-4337-a8f9-ad04fa3cfc88
+[2026-12-12T21:57:22+07:00] [REGISTRATION] [PUBLISHED] event_id=42408843-5e85-4337-a8f9-ad04fa3cfc88 student=SV001 course=INT3105 credits=3 exchange=course.registration confirm=ACK
+PASS unrelated queue preserved; resend payload and message ID match (42408843-5e85-4337-a8f9-ad04fa3cfc88)
+[2026-12-12T21:57:22+07:00] [EMAIL] [READY] queue=email.queue exchange=course.registration prefetch=1
+[2026-12-12T21:57:22+07:00] [EMAIL] [PROCESSED] event_id=42408843-5e85-4337-a8f9-ad04fa3cfc88 student=SV001 course=INT3105 Confirmation email sent to SV001 for INT3105 (simulated) ACK=sent
+[2026-12-12T21:57:22+07:00] [EMAIL] [PROCESSED] event_id=42408843-5e85-4337-a8f9-ad04fa3cfc88 student=SV001 course=INT3105 Confirmation email sent to SV001 for INT3105 (simulated) ACK=sent
+[2026-12-12T21:57:22+07:00] [EMAIL] [INVALID] ACK=no reject=sent requeue=no error=Expecting value: line 1 column 1 (char 0)
+$ python reset_demo.py --yes
+[2026-12-12T21:57:24+07:00] [RESET] [FAILED] ValueError: Stop the demo's running subscribers before resetting
+$ python reset_demo.py --yes
+[2026-12-12T21:57:25+07:00] [RESET] [DONE] vhost=course-demo cleared demo topology and SQLite state

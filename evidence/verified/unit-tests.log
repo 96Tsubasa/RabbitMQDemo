@@ -1,0 +1,15 @@
+$ python -m unittest discover -s tests -v
+test_statistics_counts_distinct_students_per_course (test_demo.CourseTests.test_statistics_counts_distinct_students_per_course) ... ok
+test_timetable_keeps_one_row_per_student_course (test_demo.CourseTests.test_timetable_keeps_one_row_per_student_course) ... ok
+test_invalid_fields (test_demo.EventTests.test_invalid_fields) ... ok
+test_invalid_json_or_encoding (test_demo.EventTests.test_invalid_json_or_encoding) ... ok
+test_serialization_round_trip (test_demo.EventTests.test_serialization_round_trip) ... ok
+test_calculates_totals_per_student (test_demo.TuitionTests.test_calculates_totals_per_student) ... ok
+test_duplicate_processing_modes (test_demo.TuitionTests.test_duplicate_processing_modes) ... ok
+test_failed_charge_does_not_mark_event_processed (test_demo.TuitionTests.test_failed_charge_does_not_mark_event_processed) ... ok
+test_idempotency_survives_reconnection (test_demo.TuitionTests.test_idempotency_survives_reconnection) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.020s
+
+OK

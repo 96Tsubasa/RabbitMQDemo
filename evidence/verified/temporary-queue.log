@@ -1,0 +1,4 @@
+﻿$ python temporary_queue_demo.py
+[2026-12-12T21:58:04+07:00] [TEMP_QUEUE] [BEFORE] event_id=accf10e4-aec2-48be-a2a2-97e06734a050 student=SV001 course=COURSE01 queue=amq.gen-tngn0nsLTuSQEuF3mLxtPg ready=1 persistent=yes
+[2026-12-12T21:58:04+07:00] [TEMP_QUEUE] [DELIVERED] event_id=accf10e4-aec2-48be-a2a2-97e06734a050 student=SV001 course=COURSE01 queue=amq.gen-tngn0nsLTuSQEuF3mLxtPg ACK=no closing consumer connection
+[2026-12-12T21:58:04+07:00] [TEMP_QUEUE] [PASS] event_id=accf10e4-aec2-48be-a2a2-97e06734a050 student=SV001 course=COURSE01 queue=amq.gen-tngn0nsLTuSQEuF3mLxtPg broker=404 after owner disconnected

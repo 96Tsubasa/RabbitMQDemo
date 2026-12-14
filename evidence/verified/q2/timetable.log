@@ -1,0 +1,3 @@
+[2026-12-12T21:55:46+07:00] [TIMETABLE] [READY] queue=shared.queue exchange=course.registration.shared prefetch=1
+[2026-12-12T21:55:49+07:00] [TIMETABLE] [PROCESSED] event_id=0e761709-955d-4e8e-8d40-d844ed33d85a student=SV002 course=INT3105 Courses=[INT3105] ACK=sent
+[2026-12-12T21:55:49+07:00] [TIMETABLE] [PROCESSED] event_id=7a2e960e-23bc-434f-9363-a68b269693e9 student=SV005 course=INT3105 Courses=[INT3105] ACK=sent

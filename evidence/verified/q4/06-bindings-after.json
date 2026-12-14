@@ -1,0 +1,38 @@
+[
+  {
+    "source": "course.registration",
+    "vhost": "course-demo",
+    "destination": "email.queue",
+    "destination_type": "queue",
+    "routing_key": "email.queue",
+    "arguments": {},
+    "properties_key": "email.queue"
+  },
+  {
+    "source": "course.registration",
+    "vhost": "course-demo",
+    "destination": "statistics.queue",
+    "destination_type": "queue",
+    "routing_key": "statistics.queue",
+    "arguments": {},
+    "properties_key": "statistics.queue"
+  },
+  {
+    "source": "course.registration",
+    "vhost": "course-demo",
+    "destination": "timetable.queue",
+    "destination_type": "queue",
+    "routing_key": "timetable.queue",
+    "arguments": {},
+    "properties_key": "timetable.queue"
+  },
+  {
+    "source": "course.registration",
+    "vhost": "course-demo",
+    "destination": "tuition.queue",
+    "destination_type": "queue",
+    "routing_key": "tuition.queue",
+    "arguments": {},
+    "properties_key": "tuition.queue"
+  }
+]
