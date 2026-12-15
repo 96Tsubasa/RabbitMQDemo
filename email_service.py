@@ -1,16 +1,16 @@
-"""Simulate a registration confirmation email."""
+"""Simulate sending a course registration confirmation."""
 
-from demo_common import consume, run_cli, subscriber_parser
+import argparse
 
-
-def send_confirmation(event):
-    return "PROCESSED", f"Confirmation email sent to {event.student_id} for {event.course_id} (simulated)"
+from common import consume
 
 
-def main():
-    args = subscriber_parser(__doc__).parse_args()
-    consume("EMAIL", "email.queue", send_confirmation, shared=args.shared)
+def confirm(event):
+    print(f"Email: Confirmation sent to {event['student_id']} for {event['course_id']} (simulated)")
 
 
 if __name__ == "__main__":
-    raise SystemExit(run_cli("EMAIL", main))
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--shared", action="store_true")
+    args = parser.parse_args()
+    consume("email.queue", confirm, shared=args.shared)

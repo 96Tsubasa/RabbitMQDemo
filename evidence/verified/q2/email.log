@@ -1,3 +1,0 @@
-[2026-12-12T21:55:46+07:00] [EMAIL] [READY] queue=shared.queue exchange=course.registration.shared prefetch=1
-[2026-12-12T21:55:49+07:00] [EMAIL] [PROCESSED] event_id=3ff30ba7-8dac-4322-95ab-8e6e0a144572 student=SV001 course=INT3105 Confirmation email sent to SV001 for INT3105 (simulated) ACK=sent
-[2026-12-12T21:55:49+07:00] [EMAIL] [PROCESSED] event_id=4479bfbd-f211-47d5-bf2c-d6ea2c21ee7b student=SV004 course=INT3105 Confirmation email sent to SV004 for INT3105 (simulated) ACK=sent

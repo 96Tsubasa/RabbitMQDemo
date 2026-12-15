@@ -1,3 +1,0 @@
-[2026-12-12T21:55:51+07:00] [TOPOLOGY] [BOUND] exchange=course.registration queue=email.queue
-[2026-12-12T21:55:51+07:00] [TOPOLOGY] [BOUND] exchange=course.registration queue=tuition.queue
-[2026-12-12T21:55:51+07:00] [TOPOLOGY] [BOUND] exchange=course.registration queue=timetable.queue

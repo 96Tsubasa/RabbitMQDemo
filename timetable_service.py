@@ -1,39 +1,21 @@
-"""Record the distinct courses registered by each student."""
+"""Keep a list of courses for each student in memory."""
 
-from contextlib import closing
-from functools import partial
+import argparse
 
-from demo_common import consume, open_database, run_cli, subscriber_parser
+from common import consume
 
-DATABASE = "timetable.sqlite3"
-
-
-def init_db(db):
-    db.execute("""
-        CREATE TABLE IF NOT EXISTS timetable (
-            student_id TEXT NOT NULL, course_id TEXT NOT NULL, PRIMARY KEY (student_id, course_id)
-        )
-    """)
+courses_by_student = {}
 
 
-def process_registration(db, event):
-    with db:
-        db.execute("""
-            INSERT INTO timetable VALUES (?, ?)
-            ON CONFLICT(student_id, course_id) DO NOTHING
-        """, (event.student_id, event.course_id))
-        rows = db.execute("SELECT course_id FROM timetable WHERE student_id = ? ORDER BY course_id",
-                          (event.student_id,))
-        courses = ", ".join(course for (course,) in rows)
-    return "PROCESSED", f"Courses=[{courses}]"
-
-
-def main():
-    args = subscriber_parser(__doc__).parse_args()
-    with closing(open_database(DATABASE)) as db:
-        init_db(db)
-        consume("TIMETABLE", "timetable.queue", partial(process_registration, db), shared=args.shared)
+def update_timetable(event):
+    student = event["student_id"]
+    courses = courses_by_student.setdefault(student, set())
+    courses.add(event["course_id"])
+    print(f"Timetable: {student} | {', '.join(sorted(courses))}")
 
 
 if __name__ == "__main__":
-    raise SystemExit(run_cli("TIMETABLE", main))
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--shared", action="store_true")
+    args = parser.parse_args()
+    consume("timetable.queue", update_timetable, shared=args.shared)
