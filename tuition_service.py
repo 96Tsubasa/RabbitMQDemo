@@ -1,55 +1,32 @@
-"""Maintain tuition totals and optionally skip already processed events."""
+"""Calculate tuition and optionally ignore duplicate registrations."""
 
-from contextlib import closing
-from functools import partial
+import argparse
 
-from demo_common import consume, open_database, run_cli, subscriber_parser
-from event import TUITION_PER_CREDIT
-
-DATABASE = "tuition.sqlite3"
-
-
-def init_db(db):
-    db.executescript("""
-        CREATE TABLE IF NOT EXISTS tuition (
-            student_id TEXT PRIMARY KEY, total INTEGER NOT NULL
-        ) STRICT;
-        CREATE TABLE IF NOT EXISTS processed_events (
-            event_id TEXT PRIMARY KEY
-        );
-    """)
-
-
-def process_registration(db, event, *, idempotent=True):
-    with db:
-        added = event.credits * TUITION_PER_CREDIT
-        if idempotent:
-            inserted = db.execute(
-                "INSERT INTO processed_events VALUES (?) ON CONFLICT(event_id) DO NOTHING",
-                (event.event_id,),
-            ).rowcount
-            if not inserted:
-                added = 0
-        if added:
-            db.execute("""
-                INSERT INTO tuition VALUES (?, ?)
-                ON CONFLICT(student_id) DO UPDATE SET total = total + excluded.total
-            """, (event.student_id, added))
-        row = db.execute("SELECT total FROM tuition WHERE student_id = ?", (event.student_id,)).fetchone()
-        total = row[0] if row else 0
-    status = "PROCESSED" if added else "DUPLICATE"
-    return status, f"credits={event.credits} Added={added:,} VND Total={total:,} VND"
+from common import consume
 
 
 def main():
-    parser = subscriber_parser(__doc__)
-    parser.add_argument("--no-idempotency", action="store_true", help="Charge again on duplicate delivery")
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--shared", action="store_true")
+    parser.add_argument("--no-idempotency", action="store_true")
     args = parser.parse_args()
-    with closing(open_database(DATABASE)) as db:
-        init_db(db)
-        process = partial(process_registration, db, idempotent=not args.no_idempotency)
-        consume("TUITION", "tuition.queue", process, shared=args.shared)
+    totals = {}
+    processed = set()
+
+    def charge(event):
+        student = event["student_id"]
+        event_id = event["event_id"]
+        total = totals.get(student, 0)
+        if not args.no_idempotency and event_id in processed:
+            print(f"Tuition: [DUPLICATE] Added=0 VND | Total={total:,} VND")
+            return
+        added = event["credits"] * 500_000
+        totals[student] = total + added
+        processed.add(event_id)
+        print(f"Tuition: Added={added:,} VND | Total={totals[student]:,} VND")
+
+    consume("tuition.queue", charge, shared=args.shared)
 
 
 if __name__ == "__main__":
-    raise SystemExit(run_cli("TUITION", main))
+    main()

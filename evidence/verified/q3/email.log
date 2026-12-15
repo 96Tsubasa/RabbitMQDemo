@@ -1,6 +1,0 @@
-[2026-12-12T21:55:52+07:00] [EMAIL] [READY] queue=email.queue exchange=course.registration prefetch=1
-[2026-12-12T21:55:59+07:00] [EMAIL] [PROCESSED] event_id=b9e807fc-c865-4561-a9d0-a2ab7b598811 student=SV001 course=COURSE01 Confirmation email sent to SV001 for COURSE01 (simulated) ACK=sent
-[2026-12-12T21:55:59+07:00] [EMAIL] [PROCESSED] event_id=503dc6b1-dc96-4db7-b9c5-20d5a3625d07 student=SV001 course=COURSE02 Confirmation email sent to SV001 for COURSE02 (simulated) ACK=sent
-[2026-12-12T21:55:59+07:00] [EMAIL] [PROCESSED] event_id=399d5d60-7636-46b7-98b7-58bcf8fdf7bc student=SV001 course=COURSE03 Confirmation email sent to SV001 for COURSE03 (simulated) ACK=sent
-[2026-12-12T21:55:59+07:00] [EMAIL] [PROCESSED] event_id=fc437499-7224-43f1-8094-41b4da92b083 student=SV001 course=COURSE04 Confirmation email sent to SV001 for COURSE04 (simulated) ACK=sent
-[2026-12-12T21:55:59+07:00] [EMAIL] [PROCESSED] event_id=3f6ede81-4a01-4b2a-aee7-bf568404a3d2 student=SV001 course=COURSE05 Confirmation email sent to SV001 for COURSE05 (simulated) ACK=sent

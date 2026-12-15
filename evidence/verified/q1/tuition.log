@@ -1,2 +1,0 @@
-[2026-12-12T21:55:38+07:00] [TUITION] [READY] queue=tuition.queue exchange=course.registration prefetch=1
-[2026-12-12T21:55:44+07:00] [TUITION] [PROCESSED] event_id=59640607-0fec-4d10-afd6-df2a5b98651c student=SV001 course=INT3105 credits=3 Added=1,500,000 VND Total=1,500,000 VND ACK=sent

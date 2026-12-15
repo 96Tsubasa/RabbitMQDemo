@@ -1,6 +1,0 @@
-[2026-12-12T21:55:49+07:00] [REGISTRATION] [PUBLISHED] event_id=3ff30ba7-8dac-4322-95ab-8e6e0a144572 student=SV001 course=INT3105 credits=3 exchange=course.registration.shared confirm=ACK
-[2026-12-12T21:55:49+07:00] [REGISTRATION] [PUBLISHED] event_id=0e761709-955d-4e8e-8d40-d844ed33d85a student=SV002 course=INT3105 credits=3 exchange=course.registration.shared confirm=ACK
-[2026-12-12T21:55:49+07:00] [REGISTRATION] [PUBLISHED] event_id=4b03057a-5db4-4115-bb40-78fe536fc5c9 student=SV003 course=INT3105 credits=3 exchange=course.registration.shared confirm=ACK
-[2026-12-12T21:55:49+07:00] [REGISTRATION] [PUBLISHED] event_id=4479bfbd-f211-47d5-bf2c-d6ea2c21ee7b student=SV004 course=INT3105 credits=3 exchange=course.registration.shared confirm=ACK
-[2026-12-12T21:55:49+07:00] [REGISTRATION] [PUBLISHED] event_id=7a2e960e-23bc-434f-9363-a68b269693e9 student=SV005 course=INT3105 credits=3 exchange=course.registration.shared confirm=ACK
-[2026-12-12T21:55:49+07:00] [REGISTRATION] [PUBLISHED] event_id=b63da86e-736b-4960-be38-382866a50bde student=SV006 course=INT3105 credits=3 exchange=course.registration.shared confirm=ACK
